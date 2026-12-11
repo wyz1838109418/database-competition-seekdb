@@ -1,0 +1,32 @@
+name: wangyz-seekdb-2026
+services:
+  seekdb:
+    image: oceanbase/seekdb@sha256:4db4961869d554313520d6081fca29265ba6da6db7313311bd8acbed771a956b
+    container_name: wangyz-seekdb-2026
+    restart: unless-stopped
+    cpus: 4
+    mem_limit: 6g
+    shm_size: 1g
+    pids_limit: 2048
+    ports:
+      - "127.0.0.1:12881:2881"
+    env_file:
+      - config/seekdb.env
+    volumes:
+      - ./data:/var/lib/seekdb
+      - ./config/seekdb.cnf:/etc/seekdb/seekdb.cnf:ro
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /var/lib/seekdb/.initialized && MYSQL_PWD=\"$$ROOT_PASSWORD\" mysql --connect-timeout=3 -h127.0.0.1 -P2881 -uroot -Nse 'SELECT 1' >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 120s

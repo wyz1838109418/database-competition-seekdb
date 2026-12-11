@@ -1,0 +1,11 @@
+base-dir=/var/lib/seekdb
+data-dir=/var/lib/seekdb/store
+redo-dir=/var/lib/seekdb/store/redo
+port=2881
+cpu_count=4
+memory_limit=4G
+datafile_size=2G
+datafile_next=1G
+datafile_maxsize=8G
+log_disk_size=2G
+max_syslog_file_count=4
